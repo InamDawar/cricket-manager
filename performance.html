@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Performance & Reports</h2>
+<form method="POST">
+<select name="match_id" required>
+<option value="">-- Match --</option>
+{% for m in matches %}<option value="{{ m.match_id }}">{{ m.t1_name }} vs {{ m.t2_name }}</option>{% endfor %}
+</select>
+<select name="player_id" id="player_select" onchange="updateForm()" required>
+<option value="">-- Player --</option>
+{% for p in players %}<option value="{{ p.player_id }}" data-role="{{ p.role }}">{{ p.name }} ({{ p.role }})</option>{% endfor %}
+</select>
+<div id="runs_div"><input type="number" name="runs" placeholder="Runs (Batting)"></div>
+<div id="balls_div"><input type="number" name="balls" placeholder="Balls Faced"></div>
+<div id="runs_given_div"><input type="number" name="runs_given" placeholder="Runs Given (Bowling)"></div>
+<div id="overs_div"><input type="number" step="0.1" name="overs" placeholder="Overs"></div>
+<div id="wickets_div"><input type="number" name="wickets" placeholder="Wickets"></div>
+<div id="catches_div"><input type="number" name="catches" placeholder="Catches"></div>
+<div id="stumpings_div"><input type="number" name="stumpings" placeholder="Stumps"></div>
+<button type="submit" class="btn">Record</button>
+<script>
+function updateForm(){
+var sel=document.getElementById('player_select');
+var role=sel.options[sel.selectedIndex].getAttribute('data-role');
+if(!role) return;
+var r=role.toLowerCase();
+document.getElementById('runs_div').style.display='block';
+document.getElementById('balls_div').style.display=(r.includes('batsman')||r.includes('all')||r.includes('keeper'))?'block':'none';
+document.getElementById('runs_given_div').style.display=(r.includes('bowler')||r.includes('all'))?'block':'none';
+document.getElementById('overs_div').style.display=(r.includes('bowler')||r.includes('all'))?'block':'none';
+document.getElementById('wickets_div').style.display=(r.includes('bowler')||r.includes('all'))?'block':'none';
+document.getElementById('catches_div').style.display='block';
+document.getElementById('stumpings_div').style.display=(r.includes('keeper')||r.includes('all'))?'block':'none';
+}
+</script>
+</form>
+<hr>
+
+<h3>Top Batsmen</h3>
+<table>
+<tr><th>Photo</th><th>Player</th><th>Team</th><th>Runs</th><th>Ball Face</th><th>Strike Rate</th><th>Innings</th></tr>
+{% for b in top_batsmen %}
+<tr>
+<td>{% if b.photo %}<img src="/static/uploads/{{ b.photo }}" width="50" height="50" style="border-radius: 50%; object-fit: cover;">{% else %}No Photo{% endif %}</td>
+<td>{{ b.name }}</td><td>{{ b.team_name or '-' }}</td><td>{{ b.total_runs }}</td><td>{{ b.balls }}</td><td>{{ "%.2f"|format(b.total_runs*100/b.balls) if b.balls else 0 }}</td><td>{{ b.innings }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Top Bowlers</h3>
+<table>
+<tr><th>Photo</th><th>Player</th><th>Team</th><th>Overs</th><th>Runs Given</th><th>Wickets</th><th>Economy</th></tr>
+{% for b in top_bowlers %}
+<tr>
+<td>{% if b.photo %}<img src="/static/uploads/{{ b.photo }}" width="50" height="50" style="border-radius: 50%; object-fit: cover;">{% else %}No Photo{% endif %}</td>
+<td>{{ b.name }}</td><td>{{ b.team_name or '-' }}</td><td>{{ b.overs }}</td><td>{{ b.total_runs }}</td><td>{{ b.total_wickets }}</td><td>{{ (b.total_runs*6/b.balls)|round(2) if b.balls else 0 }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Top All-Rounders</h3>
+<table>
+<tr><th>Photo</th><th>Player</th><th>Team</th><th>Run</th><th>Ball Face</th><th>Strike Rate</th><th>Overs</th><th>Run Given</th><th>Wicket</th><th>Economy</th></tr>
+{% for b in top_allrounders %}
+<tr>
+<td>{% if b.photo %}<img src="/static/uploads/{{ b.photo }}" width="50" height="50" style="border-radius: 50%; object-fit: cover;">{% else %}No Photo{% endif %}</td>
+<td>{{ b.name }}</td><td>{{ b.team_name or '-' }}</td>
+<td>{{ b.total_runs }}</td>
+<td>{{ b.balls }}</td>
+<td>{{ (b.total_runs*100/b.balls)|round(2) if b.balls else 0 }}</td>
+<td>{{ b.overs }}</td>
+<td>{{ b.total_runs_given }}</td>
+<td>{{ b.total_wickets }}</td>
+<td>{{ (b.total_runs_given/b.overs)|round(2) if b.overs else 0 }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Top Wicket Keepers</h3>
+<table>
+<tr><th>Photo</th><th>Player</th><th>Team</th><th>Runs</th><th>Ball Face</th><th>Strike Rate</th><th>Catches</th><th>Stumps</th></tr>
+{% for b in top_keepers %}
+<tr>
+<td>{% if b.photo %}<img src="/static/uploads/{{ b.photo }}" width="50" height="50" style="border-radius: 50%; object-fit: cover;">{% else %}No Photo{% endif %}</td>
+<td>{{ b.name }}</td><td>{{ b.team_name or '-' }}</td><td>{{ b.total_runs }}</td><td>{{ b.balls }}</td><td>{{ b.strike_rate }}</td><td>{{ b.total_catches }}</td><td>{{ b.total_stumpings }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

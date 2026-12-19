@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🎯 Matches</h2>
+<form method="POST">
+  <select name="team1_id" required>
+    <option value="">Team 1</option>
+    {% for t in teams %}<option value="{{ t.team_id }}">{{ t.team_name }}</option>{% endfor %}
+  </select>
+  <select name="team2_id" required>
+    <option value="">Team 2</option>
+    {% for t in teams %}<option value="{{ t.team_id }}">{{ t.team_name }}</option>{% endfor %}
+  </select>
+  <input type="date" name="match_date" required>
+  <input type="text" name="venue" placeholder="Venue">
+  <select name="tour_id">
+    <option value="">-- Tournament --</option>
+    {% for tr in tournaments %}<option value="{{ tr.tour_id }}">{{ tr.tour_name }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn">Schedule</button>
+</form>
+<hr>
+<table>
+  <tr><th>Teams</th><th>Date</th><th>Venue</th><th>Tournament</th><th>Action</th></tr>
+  {% for m in matches %}
+  <tr>
+    <td>{{ m.t1_name }} vs {{ m.t2_name }}</td>
+    <td>{{ m.match_date }}</td>
+    <td>{{ m.venue }}</td>
+    <td>{{ m.tour_name or '—' }}</td>
+    <td><a href="/matches/delete/{{ m.match_id }}" style="color:red">Delete</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Players</h2>
+<form method="POST" enctype="multipart/form-data">
+<input type="text" name="name" placeholder="Player Name" required>
+<input type="number" name="age" placeholder="Age" required>
+<select name="role" required>
+<option value="">-- Role --</option>
+<option>Batsman</option>
+<option>Bowler</option>
+<option>All-Rounder</option>
+<option>Wicket Keeper</option>
+</select>
+<select name="team_id" required>
+<option value="">-- Team --</option>
+{% for t in teams %}
+<option value="{{ t.team_id }}">{{ t.team_name }}</option>
+{% endfor %}
+</select>
+<input type="file" name="photo" accept="image/*"><br><br>
+<button type="submit" class="btn">Add Player</button>
+</form>
+<hr>
+<table>
+<tr><th>Photo</th><th>ID</th><th>Name</th><th>Age</th><th>Role</th><th>Team</th><th>Action</th></tr>
+{% for p in players %}
+<tr>
+<td>{% if p.photo %}<img src="/static/uploads/{{ p.photo }}" width="50" height="50" style="border-radius: 50%; object-fit: cover;">{% else %}No Photo{% endif %}</td>
+<td>{{ p.player_id }}</td>
+<td>{{ p.name }}</td>
+<td>{{ p.age }}</td>
+<td>{{ p.role }}</td>
+<td>{{ p.team_name or '-' }}</td>
+<td><a href="/players/delete/{{ p.player_id }}" style="color:red">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

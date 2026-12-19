@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🏆 Tournaments</h2>
+<form method="POST">
+  <input type="text" name="tour_name" placeholder="Tournament Name" required>
+  <input type="date" name="start_date" required>
+  <input type="date" name="end_date" required>
+  <button type="submit" class="btn">Add Tournament</button>
+</form>
+<hr>
+<table>
+  <tr><th>Name</th><th>Start</th><th>End</th><th>Action</th></tr>
+  {% for t in tournaments %}
+  <tr>
+    <td>{{ t.tour_name }}</td>
+    <td>{{ t.start_date }}</td>
+    <td>{{ t.end_date }}</td>
+    <td><a href="/tournaments/delete/{{ t.tour_id }}" style="color:red">Delete</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

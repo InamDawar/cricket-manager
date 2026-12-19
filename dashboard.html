@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<h2>WELCOME, {{ session['username'] }}! 👋</h2>
+<p>HERE YOU CAN CHANGE MANAGE YOUR CRICKET TEAM AND MATCHES..</p>
+
+<div style="display:flex; gap:15px; margin:20px 0;">
+<div style="background:#0b4aa0; color:white; padding:20px; border-radius:10px; flex:1; text-align:center;"><h2></h2>Teams</div>
+<div style="background:#28a745; color:white; padding:20px; border-radius:10px; flex:1; text-align:center;"><h2>4</h2>Players</div>
+<div style="background:#fd7e14; color:white; padding:20px; border-radius:10px; flex:1; text-align:center;"><h2>1</h2>Matches</div>
+<div style="background:#6f42c1; color:white; padding:20px; border-radius:10px; flex:1; text-align:center;"><h2>1</h2>Tournaments</div>
+</div>
+
+<a href="/players" style="background:green; color:white; padding:10px 15px; text-decoration:none; border-radius:5px;">Manage Players</a>
+<a href="/teams" style="background:green; color:white; padding:10px 15px; text-decoration:none; border-radius:5px;">Manage Teams</a>
+<a href="/matches" style="background:green; color:white; padding:10px 15px; text-decoration:none; border-radius:5px;">Schedule Match</a>
+<a href="/performance" style="background:green; color:white; padding:10px 15px; text-decoration:none; border-radius:5px;">View Reports</a>
+
+{% endblock %}

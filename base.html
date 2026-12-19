@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cricket Manager</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+body{margin:0; display:flex; font-family:Arial;}
+.sidebar{width:230px; background:#1e3a8a; color:white; height:100vh; padding:20px; position:fixed; top:0; left:0;}
+.sidebar h2{color:white; border-bottom:1px solid white; padding-bottom:10px;}
+.sidebar a{display:block; color:white; text-decoration:none; padding:12px; font-size:18px; border-radius:5px; margin:5px 0;}
+.sidebar a:hover{background:#2563eb;}
+.dropdown{position:relative;}
+.dropdown-btn{padding:12px; font-size:18px; cursor:pointer; border-radius:5px; display:block;}
+.dropdown-btn:hover{background:#2563eb;}
+.dropdown-content{display:none; background:white; border-radius:8px; padding:5px; margin-left:10px;}
+.dropdown-content a{color:#1e3a8a !important; font-size:16px; padding:10px;}
+.dropdown-content a:hover{background:#eef2ff !important;}
+.dropdown:hover .dropdown-content{display:block;}
+.main{margin-left:270px; padding:20px; width:100%; background:#f8f9fa; min-height:100vh;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>🏏 Cricket Manager</h2>
+{% if session.get('user_id') %}
+<a href="/dashboard">Dashboard</a>
+<a href="/players">Players</a>
+<a href="/teams">Teams</a>
+<a href="/matches">Matches</a>
+<a href="/tournaments">Tournaments</a>
+
+<div class="dropdown">
+<span class="dropdown-btn">Performance ▼</span>
+<div class="dropdown-content">
+<a href="/performance">Add Performance</a>
+<a href="/report/batsman">Batsman Report</a>
+<a href="/report/bowler">Bowler Report</a>
+<a href="/report/allrounder">All-Rounder Report</a>
+<a href="/report/keeper">Keeper Report</a>
+</div>
+</div>
+
+<a href="/logout" style="color:#ffcccc;">Logout</a>
+{% else %}
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+{% endif %}
+</div>
+
+<div class="main">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for cat, msg in messages %}<div class="alert {{ cat }}">{{ msg }}</div>{% endfor %}
+{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+<h3>Players ({{ players|length }})</h3>
+<table>
+<tr><th>Name</th><th>Role</th><th>Team</th></tr>
+{% for p in players %}
+<tr><td>{{ p['name'] }}</td><td>{{ p['role'] }}</td><td>{{ teams[p['team_id']] }}</td></tr>
+{% endfor %}
+</table>
+
+<h3>Performance</h3>
+<table>
+{% if 'Bowler' in title %}
+<tr><th>Player Name</th><th>Team</th><th>Balls Bowled</th><th>Runs Given</th><th>Wickets</th><th>Economy</th></tr>
+{% for perf in performances %}
+<tr>
+<td>{{ players_map[perf['player_id']] }}</td>
+<td>{{ teams[player_team[perf['player_id']]] }}</td>
+<td>{{ perf['balls_bowled'] }}</td>
+<td>{{ perf['runs_given'] }}</td>
+<td>{{ perf['wickets'] }}</td>
+<td>{{ (perf['runs_given']*6/perf['balls_bowled'])|round(2) if perf['balls_bowled'] else 0 }}</td>
+</tr>
+{% endfor %}
+{% elif 'All' in title %}
+<tr><th>Player Name</th><th>Team</th><th>Run</th><th>Ball Face</th><th>Strike Rate</th><th>Balls Bowled</th><th>Runs Given</th><th>Wicket</th><th>Economy</th></tr>
+{% for perf in performances %}
+<tr>
+<td>{{ players_map[perf['player_id']] }}</td>
+<td>{{ teams[player_team[perf['player_id']]] }}</td>
+<td>{{ perf['runs'] }}</td>
+<td>{{ perf['balls'] }}</td>
+<td>{{ (perf['runs']*100/perf['balls'])|round(2) if perf['balls'] else 0 }}</td>
+<td>{{ perf['balls_bowled'] }}</td>
+<td>{{ perf['runs_given'] }}</td>
+<td>{{ perf['wickets'] }}</td>
+<td>{{ (perf['runs_given']*6/perf['balls_bowled'])|round(2) if perf['balls_bowled'] else 0 }}</td>
+</tr>
+{% endfor %}
+{% elif 'Keeper' in title %}
+<tr><th>Player Name</th><th>Team</th><th>Runs</th><th>Balls</th><th>Strike Rate</th><th>Catches</th><th>Stumpings</th></tr>
+{% for perf in performances %}
+<tr>
+<td>{{ players_map[perf['player_id']] }}</td>
+<td>{{ teams[player_team[perf['player_id']]] }}</td>
+<td>{{ perf['runs'] }}</td>
+<td>{{ perf['balls'] }}</td>
+<td>{{ (perf['runs']*100/perf['balls'])|round(2) if perf['balls'] else 0 }}</td>
+<td>{{ perf['catches'] }}</td>
+<td>{{ perf['stumpings'] }}</td>
+</tr>
+{% endfor %}
+{% else %}
+<tr><th>Player Name</th><th>Team</th><th>Runs</th><th>Balls</th><th>Strike Rate</th><th>Innings</th></tr>
+{% for perf in performances %}
+<tr>
+<td>{{ players_map[perf['player_id']] }}</td>
+<td>{{ teams[player_team[perf['player_id']]] }}</td>
+<td>{{ perf['runs'] }}</td>
+<td>{{ perf['balls'] }}</td>
+<td>{{ (perf['runs']*100/perf['balls'])|round(2) if perf['balls'] else 0 }}</td>
+<td>1</td>
+</tr>
+{% endfor %}
+{% endif %}
+</table>
+{% endblock %}
